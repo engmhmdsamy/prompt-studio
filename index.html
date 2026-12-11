@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Prompt Studio · استوديو البرومبتات</title>
+    <meta
+      name="description"
+      content="Prompt Studio: مولّد برومبتات ومكتبة قوالب عربي/إنجليزي، مواقع، تطبيقات، صور، فيديو، تسويق وأعمال."
+    />
+    <meta name="theme-color" content="#08090d" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path
+          d="M12 2.6l1.9 5.1 5.1 1.9-5.1 1.9L12 16.6l-1.9-5.1L5 9.6l5.1-1.9L12 2.6z"
+        />
+        <path
+          d="M18.6 15.2l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z"
+        />
+      </symbol>
+      <symbol id="i-wand" viewBox="0 0 24 24">
+        <path
+          d="M4 20l10.6-10.6M15.6 8.4l1.4-1.4M14.2 7l2.8 2.8M18 3l.7 1.8L20.5 5.5 18.7 6.2 18 8l-.7-1.8L15.5 5.5l1.8-.7L18 3zM6.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3L4.7 5.3l1.3-.5.5-1.3z"
+        />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
+        <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
+        <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
+        <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" />
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24">
+        <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+        <circle cx="16" cy="7" r="2.2" />
+        <circle cx="10" cy="17" r="2.2" />
+      </symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24">
+        <path
+          d="M4 20l4.2-1 9.6-9.6a2.1 2.1 0 0 0 0-3l-.2-.2a2.1 2.1 0 0 0-3 0L5 15.8 4 20z"
+        />
+        <path d="M14.5 6.5l3 3" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8L12 3.6z"
+        />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.6" />
+        <path d="M12 7.6V12l3 2" />
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.1" />
+        <path
+          d="M19.4 14.6a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.4 1z"
+        />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2.5" />
+        <path
+          d="M15 6.5V5.5A2.5 2.5 0 0 0 12.5 3H5.5A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15h1"
+        />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M4.5 12.5l5 5 10-10.5" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path
+          d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.9 12.2A1.9 1.9 0 0 0 9.3 21h5.4a1.9 1.9 0 0 0 1.9-1.8L17.5 7"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.8" />
+        <path d="M15.8 15.8L21 21" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.2" />
+        <path
+          d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.5 8.5 0 1 0 20 14.2z" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.6" />
+        <path
+          d="M3.4 12h17.2M12 3.4c2.3 2.4 3.5 5.4 3.5 8.6s-1.2 6.2-3.5 8.6c-2.3-2.4-3.5-5.4-3.5-8.6S9.7 5.8 12 3.4z"
+        />
+      </symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path
+          d="M16.5 4.5L20 8l-3.5 3.5M16.5 12.5L20 16l-3.5 3.5M4 8h4.2c1.2 0 2.3.6 3 1.6l5.6 8.8c.6 1 1.7 1.6 3 1.6H20M4 16h4.2c1.2 0 2.3-.6 3-1.6l1-1.6"
+        />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13.2 2.8L4.5 13.4h6l-1.7 7.8 8.7-10.6h-6l1.7-7.8z" />
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="8.2" cy="8.2" r="4.4" />
+        <path d="M11.4 11.4L20 20M16.6 16.6l1.8-1.8M14.4 14.4l1.8-1.8" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 5.5A2 2 0 0 1 6 3.5h5.5v17H6a2 2 0 0 0-2 2v-17z" />
+        <path d="M20 5.5a2 2 0 0 0-2-2h-5.5v17H18a2 2 0 0 1 2 2v-17z" />
+      </symbol>
+      <symbol id="i-image" viewBox="0 0 24 24">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+        <circle cx="9" cy="10" r="1.8" />
+        <path
+          d="M4.5 17l4.6-4.4a2 2 0 0 1 2.7 0l4 3.9M15 14.2l1.5-1.4a2 2 0 0 1 2.7 0l1.3 1.2"
+        />
+      </symbol>
+      <symbol id="i-video" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="12.5" height="12" rx="2.5" />
+        <path d="M15.5 11l5.5-3v8l-5.5-3z" />
+      </symbol>
+      <symbol id="i-mega" viewBox="0 0 24 24">
+        <path
+          d="M4 10.5v3a1.5 1.5 0 0 0 1.5 1.5H8l8 4.5V6L8 10.5H5.5A1.5 1.5 0 0 0 4 12z"
+        />
+        <path d="M8 15v4M19 9.5a4 4 0 0 1 0 5" />
+      </symbol>
+      <symbol id="i-brief" viewBox="0 0 24 24">
+        <rect x="3" y="7.5" width="18" height="12" rx="2.5" />
+        <path
+          d="M9 7.5V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8v1.7M3 12.5h18"
+        />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="M8.5 8L4 12l4.5 4M15.5 8L20 12l-4.5 4M13.5 4.5l-3 15" />
+      </symbol>
+      <symbol id="i-book2" viewBox="0 0 24 24">
+        <path
+          d="M3.5 6.5A2.5 2.5 0 0 1 6 4h13v16H6a2.5 2.5 0 0 0-2.5 2.5v-16z"
+        />
+        <path d="M8 8.5h7M8 12h5" />
+      </symbol>
+    </svg>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg><use href="#i-spark" /></svg>
+          </div>
+          <div class="brand-text">
+            <strong>Prompt Studio</strong>
+            <span data-i18n="brand.tag">استوديو البرومبتات</span>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <button class="nav-item is-active" data-view="generate">
+            <svg><use href="#i-wand" /></svg
+            ><span data-i18n="nav.generate">المولّد</span>
+          </button>
+          <button class="nav-item" data-view="templates">
+            <svg><use href="#i-grid" /></svg
+            ><span data-i18n="nav.templates">القوالب</span
+            ><em class="nav-count" id="nav-tpl-count"></em>
+          </button>
+          <button class="nav-item" data-view="improve">
+            <svg><use href="#i-sliders" /></svg
+            ><span data-i18n="nav.improve">التحسين</span>
+          </button>
+          <button class="nav-item" data-view="editor">
+            <svg><use href="#i-pen" /></svg
+            ><span data-i18n="nav.editor">المحرر</span>
+          </button>
+          <button class="nav-item" data-view="saved">
+            <svg><use href="#i-star" /></svg
+            ><span data-i18n="nav.saved">المحفوظات</span>
+          </button>
+          <button class="nav-item" data-view="settings">
+            <svg><use href="#i-gear" /></svg
+            ><span data-i18n="nav.settings">الإعدادات</span>
+          </button>
+        </nav>
+
+        <div class="side-card" id="side-ai">
+          <div class="side-card-row">
+            <span class="dot" id="ai-dot"></span>
+            <strong id="ai-label" data-i18n="ai.local">المحرك المحلي</strong>
+          </div>
+          <p id="ai-note" data-i18n="ai.localNote">
+            كل الميزات شغالة بدون مفتاح API.
+          </p>
+          <button
+            class="link-btn"
+            id="ai-connect"
+            data-goto="settings"
+            data-i18n="ai.connect"
+          >
+            اربط مفتاح AI
+          </button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <button class="icon-btn only-mobile" id="menu-btn" aria-label="menu">
+            <svg><use href="#i-menu" /></svg>
+          </button>
+          <div class="topbar-title">
+            <h1 id="view-title">المولّد</h1>
+            <p id="view-sub">اكتب فكرتك ببساطة، وطلع برومبت جاهز للاستخدام.</p>
+          </div>
+          <div class="topbar-actions">
+            <div
+              class="seg lang-seg"
+              id="lang-seg"
+              role="group"
+              aria-label="language"
+            >
+              <button data-lang="ar" class="is-active">ع</button>
+              <button data-lang="en">EN</button>
+            </div>
+            <button class="icon-btn" id="theme-btn" aria-label="theme">
+              <svg><use href="#i-moon" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="views" id="views">
+          <!-- GENERATE -->
+          <section class="view is-active" id="view-generate">
+            <div class="hero">
+              <div class="hero-copy">
+                <span class="eyebrow"
+                  ><svg><use href="#i-bolt" /></svg
+                  ><span data-i18n="gen.eyebrow"
+                    >من فكرة بسيطة لبرومبت احترافي</span
+                  ></span
+                >
+                <h2 data-i18n="gen.h">اكتب فكرتك، وطلع برومبت جاهز</h2>
+                <p data-i18n="gen.p">
+                  اختار النوع والمستوى، وسيب الباقي علينا. المحرك المحلي بيبني
+                  الهيكل كامل: الدور، السياق، المتطلبات، والقيود.
+                </p>
+              </div>
+              <div class="hero-orb" aria-hidden="true"></div>
+            </div>
+
+            <div class="card composer">
+              <label class="field-label" for="idea" data-i18n="gen.ideaLabel"
+                >فكرتك</label
+              >
+              <textarea
+                id="idea"
+                class="idea-input"
+                dir="auto"
+                rows="3"
+                data-i18n-ph="gen.ideaPh"
+              ></textarea>
+              <div class="chips" id="idea-examples"></div>
+
+              <div class="field field-full">
+                <label class="field-label" data-i18n="gen.kind"
+                  >نوع البرومبت</label
+                >
+                <div class="chip-select" id="kind-select"></div>
+              </div>
+
+              <div class="composer-grid">
+                <div class="field">
+                  <label class="field-label" data-i18n="gen.level"
+                    >المستوى</label
+                  >
+                  <div class="seg" id="level-seg">
+                    <button data-level="quick" data-i18n="gen.level.quick">
+                      سريع
+                    </button>
+                    <button
+                      data-level="standard"
+                      class="is-active"
+                      data-i18n="gen.level.standard"
+                    >
+                      متوازن
+                    </button>
+                    <button data-level="pro" data-i18n="gen.level.pro">
+                      متقدم
+                    </button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" data-i18n="gen.tone">النبرة</label>
+                  <select id="tone" class="select">
+                    <option value="pro" data-i18n="tone.pro">احترافي</option>
+                    <option value="friendly" data-i18n="tone.friendly">
+                      ودّي
+                    </option>
+                    <option value="technical" data-i18n="tone.technical">
+                      تقني
+                    </option>
+                    <option value="creative" data-i18n="tone.creative">
+                      إبداعي
+                    </option>
+                    <option value="simple" data-i18n="tone.simple">بسيط</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" data-i18n="gen.lang"
+                    >لغة البرومبت</label
+                  >
+                  <div class="seg" id="prompt-lang-seg">
+                    <button data-plang="ar" class="is-active">العربية</button>
+                    <button data-plang="en">English</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="composer-actions">
+                <button class="btn btn-primary" id="gen-btn">
+                  <svg><use href="#i-spark" /></svg
+                  ><span data-i18n="gen.run">ولّد البرومبت</span>
+                </button>
+                <button class="btn btn-ghost" id="gen-ai-btn" hidden>
+                  <svg><use href="#i-bolt" /></svg
+                  ><span data-i18n="gen.runAi">ولّد بالذكاء الاصطناعي</span>
+                </button>
+                <button class="icon-btn subtle" id="dice-btn" title="example">
+                  <svg><use href="#i-shuffle" /></svg>
+                </button>
+                <span class="hint" id="gen-hint" data-i18n="gen.hint"
+                  >Ctrl + Enter</span
+                >
+              </div>
+            </div>
+
+            <div class="card output" id="gen-output-card" hidden>
+              <div class="card-head">
+                <div class="card-head-main">
+                  <span class="badge" id="out-badge">نص</span>
+                  <span class="muted" id="out-meta"></span>
+                </div>
+                <div class="card-head-actions">
+                  <button class="icon-btn" data-act="copy" title="copy">
+                    <svg><use href="#i-copy" /></svg>
+                  </button>
+                  <button class="icon-btn" data-act="fav" title="favorite">
+                    <svg><use href="#i-star" /></svg>
+                  </button>
+                  <button class="icon-btn" data-act="download" title="export">
+                    <svg><use href="#i-download" /></svg>
+                  </button>
+                  <button class="icon-btn" data-act="edit" title="editor">
+                    <svg><use href="#i-pen" /></svg>
+                  </button>
+                  <button class="icon-btn" data-act="improve" title="improve">
+                    <svg><use href="#i-sliders" /></svg>
+                  </button>
+                  <button class="icon-btn" data-act="close" title="close">
+                    <svg><use href="#i-x" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="vars" id="out-vars" hidden></div>
+              <textarea
+                id="gen-output"
+                class="prompt-area"
+                dir="auto"
+                spellcheck="false"
+              ></textarea>
+              <div class="output-foot">
+                <span id="out-count" class="muted"></span>
+                <div class="foot-actions">
+                  <button class="btn btn-soft" data-act="copy">
+                    <svg><use href="#i-copy" /></svg
+                    ><span data-i18n="act.copy">نسخ</span>
+                  </button>
+                  <button class="btn btn-soft" data-act="fav">
+                    <svg><use href="#i-star" /></svg
+                    ><span data-i18n="act.save">حفظ</span>
+                  </button>
+                  <button class="btn btn-soft" data-act="download">
+                    <svg><use href="#i-download" /></svg
+                    ><span data-i18n="act.export">تصدير</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TEMPLATES -->
+          <section class="view" id="view-templates">
+            <div class="tpl-toolbar">
+              <div class="search">
+                <svg><use href="#i-search" /></svg>
+                <input
+                  id="tpl-search"
+                  type="search"
+                  data-i18n-ph="tpl.searchPh"
+                  autocomplete="off"
+                />
+                <kbd>/</kbd>
+              </div>
+              <div class="chips cat-chips" id="cat-chips"></div>
+            </div>
+            <div class="grid" id="tpl-grid"></div>
+            <p class="empty" id="tpl-empty" hidden data-i18n="tpl.empty">
+              مفيش قوالب مطابقة. جرّب كلمة تانية.
+            </p>
+          </section>
+
+          <!-- IMPROVE -->
+          <section class="view" id="view-improve">
+            <div class="split">
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-head-main">
+                    <h3 data-i18n="imp.in">برومبتك الحالي</h3>
+                  </div>
+                  <span class="badge soft" id="imp-len">0</span>
+                </div>
+                <textarea
+                  id="imp-input"
+                  class="prompt-area"
+                  dir="auto"
+                  rows="14"
+                  data-i18n-ph="imp.ph"
+                  spellcheck="false"
+                ></textarea>
+                <div class="row-wrap" id="imp-opts">
+                  <label class="check"
+                    ><input type="checkbox" id="opt-format" checked /><span
+                      data-i18n="imp.optFormat"
+                      >أضف شكل المخرجات</span
+                    ></label
+                  >
+                  <label class="check"
+                    ><input type="checkbox" id="opt-constraints" checked /><span
+                      data-i18n="imp.optConstraints"
+                      >أضف قيود واضحة</span
+                    ></label
+                  >
+                  <label class="check"
+                    ><input type="checkbox" id="opt-examples" /><span
+                      data-i18n="imp.optExamples"
+                      >أضف مثال</span
+                    ></label
+                  >
+                  <label class="check"
+                    ><input type="checkbox" id="opt-shorten" /><span
+                      data-i18n="imp.optShorten"
+                      >اختصر التكرار</span
+                    ></label
+                  >
+                </div>
+                <button class="btn btn-primary block" id="imp-btn">
+                  <svg><use href="#i-sliders" /></svg
+                  ><span data-i18n="imp.run">حلّل وحسّن</span>
+                </button>
+              </div>
+
+              <div class="card" id="imp-result-card">
+                <div class="card-head">
+                  <div class="card-head-main">
+                    <h3 data-i18n="imp.analysis">التحليل</h3>
+                  </div>
+                  <span class="score" id="imp-score">, </span>
+                </div>
+                <div id="imp-empty" class="empty-state">
+                  <svg><use href="#i-sliders" /></svg>
+                  <p data-i18n="imp.empty">
+                    الصق برومبت وهنقولك ناقصه إيه، ونطلع نسخة محسّنة.
+                  </p>
+                </div>
+                <div id="imp-dims" class="dims" hidden></div>
+                <div id="imp-gaps" class="gaps" hidden></div>
+                <div id="imp-out-wrap" hidden>
+                  <div class="out-head">
+                    <h4 data-i18n="imp.improved">النسخة المحسّنة</h4>
+                    <div class="card-head-actions">
+                      <button
+                        class="icon-btn"
+                        data-act="copy"
+                        data-target="imp-output"
+                      >
+                        <svg><use href="#i-copy" /></svg>
+                      </button>
+                      <button
+                        class="icon-btn"
+                        data-act="fav"
+                        data-target="imp-output"
+                      >
+                        <svg><use href="#i-star" /></svg>
+                      </button>
+                      <button
+                        class="icon-btn"
+                        data-act="download"
+                        data-target="imp-output"
+                      >
+                        <svg><use href="#i-download" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <textarea
+                    id="imp-output"
+                    class="prompt-area"
+                    dir="auto"
+                    spellcheck="false"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- EDITOR -->
+          <section class="view" id="view-editor">
+            <div class="card editor-card">
+              <div class="card-head">
+                <div class="card-head-main">
+                  <input
+                    id="ed-title"
+                    class="title-input"
+                    data-i18n-ph="ed.titlePh"
+                    maxlength="120"
+                  />
+                </div>
+                <div class="card-head-actions">
+                  <button
+                    class="icon-btn"
+                    data-act="copy"
+                    data-target="ed-text"
+                  >
+                    <svg><use href="#i-copy" /></svg>
+                  </button>
+                  <button class="icon-btn" data-act="fav" data-target="ed-text">
+                    <svg><use href="#i-star" /></svg>
+                  </button>
+                  <button
+                    class="icon-btn"
+                    data-act="download"
+                    data-target="ed-text"
+                  >
+                    <svg><use href="#i-download" /></svg>
+                  </button>
+                  <button
+                    class="icon-btn"
+                    data-act="improve"
+                    data-target="ed-text"
+                  >
+                    <svg><use href="#i-sliders" /></svg>
+                  </button>
+                  <button
+                    class="icon-btn"
+                    data-act="clear"
+                    data-target="ed-text"
+                  >
+                    <svg><use href="#i-trash" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="vars" id="ed-vars" hidden></div>
+              <textarea
+                id="ed-text"
+                class="prompt-area editor-area"
+                dir="auto"
+                spellcheck="false"
+                data-i18n-ph="ed.ph"
+              ></textarea>
+              <div class="output-foot">
+                <span class="muted" id="ed-count"></span>
+                <div class="foot-actions">
+                  <button class="btn btn-soft" id="ed-fill">
+                    <svg><use href="#i-bolt" /></svg
+                    ><span data-i18n="ed.vars">املأ المتغيرات</span>
+                  </button>
+                  <button class="btn btn-soft" id="ed-tpl">
+                    <svg><use href="#i-grid" /></svg
+                    ><span data-i18n="ed.fromTpl">ابدأ من قالب</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SAVED -->
+          <section class="view" id="view-saved">
+            <div class="saved-head">
+              <div class="seg" id="saved-seg">
+                <button data-tab="fav" class="is-active">
+                  <svg><use href="#i-star" /></svg
+                  ><span data-i18n="saved.fav">المفضلة</span>
+                </button>
+                <button data-tab="hist">
+                  <svg><use href="#i-clock" /></svg
+                  ><span data-i18n="saved.hist">السجل</span>
+                </button>
+              </div>
+              <div class="search small">
+                <svg><use href="#i-search" /></svg>
+                <input
+                  id="saved-search"
+                  type="search"
+                  data-i18n-ph="saved.searchPh"
+                />
+              </div>
+            </div>
+            <div class="list" id="saved-list"></div>
+            <div class="saved-foot" id="saved-foot" hidden>
+              <button class="btn btn-ghost danger" id="saved-clear">
+                <svg><use href="#i-trash" /></svg
+                ><span data-i18n="saved.clear">امسح الكل</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- SETTINGS -->
+          <section class="view" id="view-settings">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-head-main">
+                  <h3 data-i18n="set.ai">تكامل الذكاء الاصطناعي</h3>
+                </div>
+                <span class="pill" id="set-status">, </span>
+              </div>
+              <p class="muted" data-i18n="set.aiP">
+                البرنامج شغال كامل بدون أي مفتاح. لو عندك مفتاح API تقدر توصله
+                هنا، والمفتاح بيتخزن في المتصفح بس ومش بيتبعت لأي حد.
+              </p>
+              <div class="providers" id="providers"></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" data-i18n="set.base"
+                    >عنوان الـ API</label
+                  ><input
+                    id="set-base"
+                    class="input"
+                    dir="ltr"
+                    placeholder="https://api.openai.com/v1"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" data-i18n="set.model"
+                    >الموديل</label
+                  ><input
+                    id="set-model"
+                    class="input"
+                    dir="ltr"
+                    placeholder="gpt-4o-mini"
+                  />
+                </div>
+                <div class="field wide">
+                  <label class="field-label" data-i18n="set.key"
+                    >مفتاح API</label
+                  ><input
+                    id="set-key"
+                    class="input"
+                    type="password"
+                    dir="ltr"
+                    placeholder="sk-..."
+                  />
+                </div>
+              </div>
+              <div class="row-actions">
+                <button class="btn btn-primary" id="set-save">
+                  <svg><use href="#i-check" /></svg
+                  ><span data-i18n="act.save">حفظ</span>
+                </button>
+                <button class="btn btn-ghost" id="set-test">
+                  <svg><use href="#i-bolt" /></svg
+                  ><span data-i18n="set.test">اختبر الاتصال</span>
+                </button>
+                <button class="btn btn-ghost" id="set-clear">
+                  <svg><use href="#i-trash" /></svg
+                  ><span data-i18n="set.remove">امسح المفتاح</span>
+                </button>
+              </div>
+              <p class="note" id="set-test-out" hidden></p>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-head-main">
+                  <h3 data-i18n="set.data">بياناتك</h3>
+                </div>
+              </div>
+              <p class="muted" data-i18n="set.dataP">
+                المفضلة والسجل بيتخزنوا في المتصفح ده بس. تقدر تصدّر نسخة
+                احتياطية في أي وقت.
+              </p>
+              <div class="row-actions">
+                <button class="btn btn-soft" id="data-export">
+                  <svg><use href="#i-download" /></svg
+                  ><span data-i18n="set.backup">تصدير نسخة</span>
+                </button>
+                <button class="btn btn-ghost danger" id="data-clear">
+                  <svg><use href="#i-trash" /></svg
+                  ><span data-i18n="set.wipe">مسح كل البيانات</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card about">
+              <div class="card-head">
+                <div class="card-head-main">
+                  <h3 data-i18n="set.about">عن البرنامج</h3>
+                </div>
+              </div>
+              <p class="muted" data-i18n="set.aboutP">
+                Prompt Studio، مولّد ومكتبة برومبتات عربي/إنجليزي. المحرك المحلي
+                بيبني الهياكل بدون إنترنت، والـ AI اختياري.
+              </p>
+              <p class="muted small">v1.0 · <span id="tpl-total"></span></p>
+            </div>
+          </section>
+        </main>
+
+        <nav class="tabbar" id="tabbar">
+          <button data-view="generate" class="is-active">
+            <svg><use href="#i-wand" /></svg
+            ><span data-i18n="nav.generate">المولّد</span>
+          </button>
+          <button data-view="templates">
+            <svg><use href="#i-grid" /></svg
+            ><span data-i18n="nav.templates">القوالب</span>
+          </button>
+          <button data-view="improve">
+            <svg><use href="#i-sliders" /></svg
+            ><span data-i18n="nav.improve">التحسين</span>
+          </button>
+          <button data-view="saved">
+            <svg><use href="#i-star" /></svg
+            ><span data-i18n="nav.saved">المحفوظات</span>
+          </button>
+          <button data-view="settings">
+            <svg><use href="#i-gear" /></svg
+            ><span data-i18n="nav.settings">الإعدادات</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div>
+            <span class="badge soft" id="modal-cat"></span>
+            <h3 id="modal-title"></h3>
+          </div>
+          <button class="icon-btn" data-close>
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <p class="muted" id="modal-desc"></p>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-foot">
+          <button class="btn btn-soft" id="modal-copy">
+            <svg><use href="#i-copy" /></svg
+            ><span data-i18n="act.copy">نسخ</span>
+          </button>
+          <button class="btn btn-soft" id="modal-fav">
+            <svg><use href="#i-star" /></svg
+            ><span data-i18n="act.save">حفظ</span>
+          </button>
+          <button class="btn btn-primary" id="modal-use">
+            <svg><use href="#i-pen" /></svg
+            ><span data-i18n="tpl.use">استخدم في المحرر</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>

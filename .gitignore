@@ -1,0 +1,15 @@
+# build output
+build/
+android/assets/www/
+android/build/
+
+# signing material, never commit
+*.jks
+*.keystore
+*keystore*password*
+*.p12
+.env
+
+# os noise
+.DS_Store
+Thumbs.db
